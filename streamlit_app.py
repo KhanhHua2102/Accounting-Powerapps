@@ -243,7 +243,7 @@ def sanitize_filename(name: str) -> str:
     return re.sub(r'[<>:"/\\|?*]', "_", name).strip()
 
 
-def extract_reference(page) -> str | None:
+def extract_reference(page):
     text = page.extract_text()
     if not text:
         return None
@@ -283,7 +283,7 @@ def split_pdf_by_reference(pdf_file) -> io.BytesIO:
     return zip_buf, len(reader.pages)
 
 
-def extract_amount(page) -> int | None:
+def extract_amount(page):
     text = page.extract_text()
     if not text:
         return None
